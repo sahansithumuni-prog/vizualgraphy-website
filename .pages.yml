@@ -8,62 +8,547 @@ media:
   - webp
   - avif
   - gif
-  - mp4
-  - webm
   rename: safe
-  maxsize: 20MB
+  maxsize: 8MB
 content:
-- name: site
-  label: Website settings
+- name: navigation
+  label: Navigation & branding
   type: file
-  path: content/site.json
+  path: content/navigation.json
   fields:
   - name: brand_name
     label: Brand name
     type: string
-  - name: hero_kicker
-    label: Hero eyebrow text
+  - name: brand_suffix
+    label: Brand accent suffix
     type: string
-  - name: hero_title
-    label: Hero title
+  - name: brand_accessibility
+    label: Brand accessible name
+    type: string
+  - name: work_label
+    label: Work menu label
+    type: string
+  - name: services_label
+    label: Services menu label
+    type: string
+  - name: process_label
+    label: Process menu label
+    type: string
+  - name: about_label
+    label: About menu label
+    type: string
+  - name: contact_label
+    label: Contact menu label
+    type: string
+  - name: cta_text
+    label: Header call to action text
+    type: string
+  - name: cta_link
+    label: Header call to action link
+    type: string
+  - name: menu_label
+    label: Mobile menu label
+    type: string
+  - name: page_title
+    label: Browser page title
+    type: string
+- name: hero
+  label: Hero section
+  type: file
+  path: content/hero.json
+  fields:
+  - name: eyebrow
+    label: Eyebrow
+    type: string
+  - name: headline_1
+    label: Headline line 1
+    type: string
+  - name: headline_2
+    label: Headline line 2
+    type: string
+  - name: headline_3
+    label: Headline line 3 (accent)
+    type: string
+  - name: headline_4
+    label: Headline line 4 (accent)
+    type: string
+  - name: description
+    label: Description
     type: text
-  - name: hero_description
-    label: Hero description
-    type: text
-  - name: hero_primary_cta_label
-    label: Primary CTA label
+  - name: primary_text
+    label: Primary button text
     type: string
-  - name: hero_primary_cta_link
-    label: Primary CTA link
+  - name: primary_link
+    label: Primary button link
     type: string
-  - name: hero_secondary_cta_label
-    label: Secondary CTA label
+  - name: secondary_text
+    label: Secondary button text
     type: string
-  - name: hero_secondary_cta_link
-    label: Secondary CTA link
+  - name: secondary_link
+    label: Secondary button link
     type: string
-  - name: featured_reel_eyebrow
-    label: Reel section eyebrow
+  - name: art_label
+    label: Hero artwork top label
     type: string
-  - name: featured_reel_title
-    label: Reel section title
-    type: text
-  - name: featured_reel_description
-    label: Reel section description
-    type: text
-  - name: featured_reel_video_url
-    label: Reel video URL
+  - name: art_title
+    label: Hero artwork title
     type: string
-    description: YouTube, Vimeo, or public HTTPS MP4/WebM URL.
-  - name: featured_reel_thumbnail
-    label: Upload reel thumbnail
+  - name: art_suffix
+    label: Hero artwork accent suffix
+    type: string
+  - name: art_subtitle
+    label: Hero artwork subtitle
+    type: string
+  - name: art_status
+    label: Hero artwork status
+    type: string
+  - name: image_1_upload
+    label: Hero image 1 — upload image
     type: image
-  - name: featured_reel_thumbnail_url
-    label: External reel thumbnail URL
+  - name: image_1_url
+    label: Hero image 1 — external URL
     type: string
-  - name: contact_email
+  - name: image_1_alt
+    label: Hero image 1 — alt text
+    type: string
+  - name: caption_1
+    label: Hero image 1 caption
+    type: string
+  - name: image_2_upload
+    label: Hero image 2 — upload image
+    type: image
+  - name: image_2_url
+    label: Hero image 2 — external URL
+    type: string
+  - name: image_2_alt
+    label: Hero image 2 — alt text
+    type: string
+  - name: caption_2
+    label: Hero image 2 caption
+    type: string
+- name: marquee
+  label: Animated text strip
+  type: file
+  path: content/marquee.json
+  fields:
+  - name: item_1
+    label: Animated text 1
+    type: string
+  - name: item_2
+    label: Animated text 2
+    type: string
+  - name: item_3
+    label: Animated text 3
+    type: string
+  - name: item_4
+    label: Animated text 4
+    type: string
+  - name: item_5
+    label: Animated text 5
+    type: string
+- name: work
+  label: Selected work & featured reel
+  type: file
+  path: content/work.json
+  fields:
+  - name: eyebrow
+    label: Section eyebrow
+    type: string
+  - name: heading_1
+    label: Heading line 1
+    type: string
+  - name: heading_accent
+    label: Heading accent text
+    type: string
+  - name: intro
+    label: Section introduction
+    type: string
+  - name: empty_text
+    label: Empty category message
+    type: string
+  - name: reel_enabled
+    label: Display featured reel
+    type: boolean
+  - name: reel_label
+    label: Reel eyebrow
+    type: string
+  - name: reel_title
+    label: Reel heading
+    type: string
+  - name: reel_description
+    label: Reel description
+    type: text
+  - name: reel_url
+    label: Reel video link (YouTube Shorts / Vimeo / HTTPS MP4)
+    type: string
+  - name: reel_thumbnail_upload
+    label: Reel thumbnail — upload image
+    type: image
+  - name: reel_thumbnail_url
+    label: Reel thumbnail — external URL
+    type: string
+  - name: reel_empty
+    label: Message before a reel is added
+    type: string
+  - name: reel_play
+    label: Play / watch button label
+    type: string
+- name: services
+  label: Services section
+  type: file
+  path: content/services.json
+  fields:
+  - name: eyebrow
+    label: Section eyebrow
+    type: string
+  - name: heading_1
+    label: Heading line 1
+    type: string
+  - name: heading_2
+    label: Heading line 2
+    type: string
+  - name: heading_accent
+    label: Heading accent text
+    type: string
+  - name: intro
+    label: Section introduction
+    type: string
+  - name: card_1_label
+    label: Card 1 label
+    type: string
+  - name: card_1_title
+    label: Card 1 title
+    type: string
+  - name: card_1_description
+    label: Card 1 description
+    type: string
+  - name: card_2_label
+    label: Card 2 label
+    type: string
+  - name: card_2_title
+    label: Card 2 title
+    type: string
+  - name: card_2_description
+    label: Card 2 description
+    type: string
+  - name: card_3_label
+    label: Card 3 label
+    type: string
+  - name: card_3_title
+    label: Card 3 title
+    type: string
+  - name: card_3_description
+    label: Card 3 description
+    type: string
+  - name: card_4_label
+    label: Card 4 label
+    type: string
+  - name: card_4_title
+    label: Card 4 title
+    type: string
+  - name: card_4_description
+    label: Card 4 description
+    type: string
+  - name: card_5_label
+    label: Card 5 label
+    type: string
+  - name: card_5_title
+    label: Card 5 title
+    type: string
+  - name: card_5_description
+    label: Card 5 description
+    type: string
+  - name: card_6_label
+    label: Card 6 label
+    type: string
+  - name: card_6_title
+    label: Card 6 title
+    type: string
+  - name: card_6_description
+    label: Card 6 description
+    type: string
+  - name: cta_text
+    label: Services button text
+    type: string
+  - name: cta_link
+    label: Services button link
+    type: string
+- name: process
+  label: Process section
+  type: file
+  path: content/process.json
+  fields:
+  - name: eyebrow
+    label: Section eyebrow
+    type: string
+  - name: heading_1
+    label: Heading line 1
+    type: string
+  - name: heading_2
+    label: Heading line 2
+    type: string
+  - name: heading_accent
+    label: Heading accent text
+    type: string
+  - name: intro
+    label: Section introduction
+    type: text
+  - name: card_1_label
+    label: Card 1 label
+    type: string
+  - name: card_1_title
+    label: Card 1 title
+    type: string
+  - name: card_1_description
+    label: Card 1 description
+    type: string
+  - name: card_2_label
+    label: Card 2 label
+    type: string
+  - name: card_2_title
+    label: Card 2 title
+    type: string
+  - name: card_2_description
+    label: Card 2 description
+    type: string
+  - name: card_3_label
+    label: Card 3 label
+    type: string
+  - name: card_3_title
+    label: Card 3 title
+    type: string
+  - name: card_3_description
+    label: Card 3 description
+    type: string
+  - name: card_4_label
+    label: Card 4 label
+    type: string
+  - name: card_4_title
+    label: Card 4 title
+    type: string
+  - name: card_4_description
+    label: Card 4 description
+    type: string
+- name: about
+  label: About / founder section
+  type: file
+  path: content/about.json
+  fields:
+  - name: eyebrow
+    label: Section eyebrow
+    type: string
+  - name: heading_1
+    label: Heading line 1
+    type: string
+  - name: heading_2
+    label: Heading line 2
+    type: string
+  - name: heading_accent
+    label: Heading accent text
+    type: string
+  - name: portrait_upload
+    label: Founder portrait — upload image
+    type: image
+  - name: portrait_url
+    label: Founder portrait — external URL
+    type: string
+  - name: portrait_alt
+    label: Founder portrait — alt text
+    type: string
+  - name: bio_1
+    label: Founder biography paragraph 1
+    type: text
+  - name: bio_2
+    label: Founder biography paragraph 2
+    type: text
+  - name: portfolio_text
+    label: Founder portfolio button text
+    type: string
+  - name: portfolio_link
+    label: Founder portfolio button link
+    type: string
+- name: contact
+  label: Contact section
+  type: file
+  path: content/contact.json
+  fields:
+  - name: eyebrow
+    label: Section eyebrow
+    type: string
+  - name: heading_1
+    label: Heading line 1
+    type: string
+  - name: heading_accent
+    label: Heading accent text
+    type: string
+  - name: description
+    label: Contact description
+    type: text
+  - name: email_button
+    label: Email button label
+    type: string
+  - name: email
     label: Contact email
     type: string
+  - name: social_text
+    label: Social links button text
+    type: string
+  - name: social_link
+    label: Social links button link
+    type: string
+  - name: form_label_1
+    label: Form field 1 label
+    type: string
+  - name: placeholder_1
+    label: Form field 1 placeholder
+    type: string
+  - name: form_label_2
+    label: Form field 2 label
+    type: string
+  - name: placeholder_2
+    label: Form field 2 placeholder
+    type: string
+  - name: form_label_3
+    label: Form field 3 label
+    type: string
+  - name: form_label_4
+    label: Form field 4 label
+    type: string
+  - name: placeholder_4
+    label: Form field 4 placeholder
+    type: string
+  - name: option_0
+    label: Service selection placeholder
+    type: string
+  - name: option_1
+    label: Service option 1
+    type: string
+  - name: option_2
+    label: Service option 2
+    type: string
+  - name: option_3
+    label: Service option 3
+    type: string
+  - name: option_4
+    label: Service option 4
+    type: string
+  - name: option_5
+    label: Service option 5
+    type: string
+  - name: option_6
+    label: Service option 6
+    type: string
+  - name: option_7
+    label: Service option 7
+    type: string
+  - name: submit
+    label: Submit button label
+    type: string
+  - name: notice
+    label: Form notice
+    type: string
+  - name: subject
+    label: Inquiry email subject
+    type: string
+- name: footer
+  label: Footer
+  type: file
+  path: content/footer.json
+  fields:
+  - name: copyright
+    label: Copyright text
+    type: string
+  - name: top_text
+    label: Back to top button text
+    type: string
+  - name: top_link
+    label: Back to top button link
+    type: string
+- name: theme
+  label: Colors / theme
+  type: file
+  path: content/theme.json
+  fields:
+  - name: dark_bg
+    label: Dark Bg (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: dark_surface
+    label: Dark Surface (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: dark_text
+    label: Dark Text (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: dark_muted
+    label: Dark Muted (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: dark_line
+    label: Dark Line (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: dark_accent
+    label: Dark Accent (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: light_bg
+    label: Light Bg (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: light_surface
+    label: Light Surface (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: light_text
+    label: Light Text (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: light_muted
+    label: Light Muted (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: light_line
+    label: Light Line (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: light_accent
+    label: Light Accent (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: art_bg
+    label: Art Bg (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: art_highlight
+    label: Art Highlight (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: art_surface
+    label: Art Surface (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: art_text
+    label: Art Text (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: art_border
+    label: Art Border (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: dark_button_text
+    label: Dark Button Text (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: light_button_text
+    label: Light Button Text (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
+  - name: media_bg
+    label: Media Bg (hex)
+    type: string
+    description: 'Enter a six-digit HEX color, e.g. #B8F34A.'
 - name: projects
   label: Portfolio projects
   type: file
@@ -79,22 +564,21 @@ content:
     required: true
     options:
       values:
-      - value: branding
-        label: Brand identity
-      - value: ui
-        label: UI/UX
-      - value: posts
-        label: Post designs
-      - value: video
-        label: Video creations
-      - value: motion
-        label: Motion graphics
-      - value: product
-        label: Product content
-      - value: other
-        label: Other projects
+      - label: Brand identity
+        name: branding
+      - label: UI/UX
+        name: ui
+      - label: Post designs
+        name: posts
+      - label: Video creations
+        name: video
+      - label: Motion graphics
+        name: motion
+      - label: Product content
+        name: product
+      - label: Other projects
+        name: other
   - name: subtitle
-    label: Short subtitle
     type: string
   - name: description
     type: text
@@ -109,10 +593,73 @@ content:
     type: image
     list: true
   - name: video_url
-    label: Project video URL (optional)
+    label: Video URL
     type: string
-    description: If added, the card will show a play/reel badge and the popup can display the video.
+    description: YouTube, Vimeo, or public HTTPS MP4/WebM URL.
+  - name: image_fit
+    label: Card image fit (contain = full artwork, cover = crop)
+    type: select
+    default: contain
+    options:
+      values:
+      - name: contain
+        label: Show full artwork
+      - name: cover
+        label: Fill card (crop)
   - name: published
     label: Visible on website
     type: boolean
     default: false
+- name: interface
+  label: Interface labels & categories
+  type: file
+  path: content/interface.json
+  fields:
+  - name: all
+    label: All
+    type: string
+  - name: branding
+    label: Branding
+    type: string
+  - name: ui
+    label: Ui
+    type: string
+  - name: posts
+    label: Posts
+    type: string
+  - name: video
+    label: Video
+    type: string
+  - name: motion
+    label: Motion
+    type: string
+  - name: product
+    label: Product
+    type: string
+  - name: other
+    label: Other
+    type: string
+  - name: project_prefix
+    label: Project Prefix
+    type: string
+  - name: watch_project
+    label: Watch Project
+    type: string
+  - name: view_project
+    label: View Project
+    type: string
+  - name: watch_video
+    label: Watch Video
+    type: string
+  - name: pause_motion
+    label: Pause Motion
+    type: string
+  - name: play_motion
+    label: Play Motion
+    type: string
+  - name: pause_accessible
+    label: Pause Accessible
+    type: string
+  - name: play_accessible
+    label: Play Accessible
+    type: string

@@ -1,22 +1,18 @@
-# Vizualgraphy V3 — Motion + Content Management
+# Vizualgraphy V3.1 — V3 layout, full content CMS
 
-## Local preview
-Requires Node.js 20+. Run `npm run build`, then open `dist/index.html` or serve `dist` with `python -m http.server 8000 --directory dist`. Existing external images need internet.
+This release starts from the original V3 template, not the V4 redesign. The original hero, marquee, navigation, services, process, founder and contact sections and their motion code remain. Selected work now places a vertical 9:16 featured reel on the left and normal project cards on the right (stacked on narrow screens). Artwork fits inside the card by default; no oversized duplicate project name appears behind a valid image.
 
-## Deploy on Vercel
-1. Create a GitHub repository and upload all source files (including `.pages.yml`, `vercel.json`, and `media/uploads/.gitkeep`). Do not upload secrets.
-2. Import the repository into Vercel. Select the Other framework preset, build command `npm run build`, output directory `dist` (already set in vercel.json). Deploy. Use a commercial-eligible plan for this business website.
-3. Make sure the production branch matches the branch edited in Pages CMS (usually main).
+## Upgrade existing V3 or V4 deployment (recommended)
+Use the separate `Vizualgraphy_V3_1_Upgrade.zip`. Back up your GitHub repository first. Extract and upload its **contents** into the existing repository root, including the dotfile `.pages.yml`. Keep your existing `content/projects.json` and `media/uploads/` intact. If the browser blocks the dotfile, edit `.pages.yml` directly in GitHub and paste the entire contents from the extracted file. Ideally use GitHub Desktop to commit all changed files together, including the dotfile. Do not upload the ZIP itself. The update includes `site/index.html`, `build.mjs`, `.pages.yml`, `README.md`, `vercel.json`, `package.json`, and eleven new content JSON files. If you edited other site copy directly in V3 or V4, copy those customizations to the new CMS files before committing; the new files have original V3 defaults. The old V4 `content/site.json` can be left in place; this build does not read it. Revert the upgrade commit if needed.
 
-## Configure Pages CMS
-1. Open https://app.pagescms.org and sign in with GitHub. Grant access only to the intended repository.
-2. Choose the repository and branch with `.pages.yml`. Open Portfolio projects.
-3. Add an item, enter a title, category, subtitle/description, upload a cover, optionally select gallery images, and paste a video URL. Toggle Visible on website on when ready. Save.
-4. Saving commits the JSON and media changes to GitHub. Vercel builds automatically if connected. Check deployment status and the published site.
-5. To edit or remove content, open the same list, update the item or switch visibility off, then save. Unpublished entries are excluded from generated HTML but remain in the repository. Uploaded images can still be publicly accessible if their URL is known; never upload confidential assets.
+Vercel settings: framework Other, root `./`, build `npm run build`, output `dist`, install override OFF. Existing GitHub connection is sufficient; saving a commit should trigger a new deployment. Use a hosting plan permitting commercial use. Do not overwrite previously uploaded media or projects. Use the full ZIP only for a fresh setup.
 
-Use uploaded JPG/PNG/WebP/AVIF/GIF images (8 MB limit; ideally under 500 KB). Use YouTube/Vimeo links or external HTTPS MP4/WebM links for video; do not store large video files in GitHub. Instagram/Facebook and unsupported video links open externally. Enable embedding on your video platform. Cover URL is optional and mainly used for existing projects.
+## CMS
+Open https://app.pagescms.org/ using your existing GitHub access and select the repository / main branch. Refresh if the old menu still appears. Each original section has its own JSON file/editor, plus theme colors, interface labels, and the existing project editor. Existing projects and all new projects can be edited/reordered/added/removed, with publication toggle. Use cover image fit `contain` to show the full artwork, or `cover` to crop to fill. An uploaded image takes priority over an external URL. For a hero/founder image, clear the upload field if you want to use the external URL instead. Existing V3 image URLs remain defaults; upload your own local copies to remove the dependency on the old portfolio.
 
-The website remains static and animation code is retained. The CMS is a separate authenticated service, not a public site login. No localStorage or embedded tokens are used. CMS account, repository permissions, billing, and live deployment must be configured by the owner. Pages CMS hosted plan availability/limits may change.
+Selected work & featured reel: enter YouTube/YouTube Shorts, Vimeo or direct public HTTPS MP4/WebM URL. Upload a 9:16 thumbnail. The video player loads when clicked; other links open externally. Turn off Display featured reel to use the full-width project grid. No real reel is included. Confirm your video permits embedding. Keep large video files outside GitHub.
 
-Verify brand service list, permission to publish each project, founder photo, contact email and social URL before going live. Existing images (including hero and founder) are linked from the old portfolio; migrate them into media/uploads before retiring that site. The contact form still opens an email app; no backend submission or showreel is included.
+Colors / theme: enter six-digit HEX values, including #. The build validates color values. The main dark/light palette, CTA text, hero artwork colors, glow accent and media background are editable; decorative fixed CSS effects may retain neutral colors. Copy and image content is editable without changing code; layout, animation keyframes, fixed card counts in Services/Process, and backend behavior still require code. Contact form opens the visitor's mail app; it does not submit to a server. Verify your contact email and links before launch.
+
+## Local build
+`npm run build` then serve `dist/` via an HTTP server. Browser preview uses the V3 defaults and external image URLs. No dependencies are required for the build. Local testing covered rendering, responsive positions, filters, modal, dark/light mode, text/HEX/image path edits, project changes and generated YouTube embed URL. External image loading and live video playback, CMS authorization/schema acceptance, and live Vercel deployment were not verified. The test browser blocked direct navigation; DOM tests used injected built HTML.

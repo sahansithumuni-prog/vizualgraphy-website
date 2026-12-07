@@ -1,0 +1,18 @@
+{
+  "all": "All work",
+  "branding": "Brand identity",
+  "ui": "UI/UX",
+  "posts": "Post designs",
+  "video": "Video creations",
+  "motion": "Motion graphics",
+  "product": "Product content",
+  "other": "Other projects",
+  "project_prefix": "PROJECT /",
+  "watch_project": "Watch project ↗",
+  "view_project": "View project ↗",
+  "watch_video": "Watch video ↗",
+  "pause_motion": "Pause motion",
+  "play_motion": "Play motion",
+  "pause_accessible": "Pause decorative animations",
+  "play_accessible": "Resume decorative animations"
+}

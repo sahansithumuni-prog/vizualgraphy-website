@@ -1,0 +1,22 @@
+{
+  "dark_bg": "#09090b",
+  "dark_surface": "#161619",
+  "dark_text": "#f4f4f5",
+  "dark_muted": "#a1a1aa",
+  "dark_line": "#2c2c30",
+  "dark_accent": "#b8f34a",
+  "light_bg": "#f5f5f0",
+  "light_surface": "#eaeae5",
+  "light_text": "#151518",
+  "light_muted": "#55555c",
+  "light_line": "#d2d2cb",
+  "light_accent": "#4d7000",
+  "art_bg": "#111613",
+  "art_highlight": "#293821",
+  "art_surface": "#151a15",
+  "art_text": "#f4f4f5",
+  "art_border": "#434c3d",
+  "dark_button_text": "#10120b",
+  "light_button_text": "#ffffff",
+  "media_bg": "#171717"
+}
