@@ -8,9 +8,62 @@ media:
   - webp
   - avif
   - gif
+  - mp4
+  - webm
   rename: safe
-  maxsize: 8MB
+  maxsize: 20MB
 content:
+- name: site
+  label: Website settings
+  type: file
+  path: content/site.json
+  fields:
+  - name: brand_name
+    label: Brand name
+    type: string
+  - name: hero_kicker
+    label: Hero eyebrow text
+    type: string
+  - name: hero_title
+    label: Hero title
+    type: text
+  - name: hero_description
+    label: Hero description
+    type: text
+  - name: hero_primary_cta_label
+    label: Primary CTA label
+    type: string
+  - name: hero_primary_cta_link
+    label: Primary CTA link
+    type: string
+  - name: hero_secondary_cta_label
+    label: Secondary CTA label
+    type: string
+  - name: hero_secondary_cta_link
+    label: Secondary CTA link
+    type: string
+  - name: featured_reel_eyebrow
+    label: Reel section eyebrow
+    type: string
+  - name: featured_reel_title
+    label: Reel section title
+    type: text
+  - name: featured_reel_description
+    label: Reel section description
+    type: text
+  - name: featured_reel_video_url
+    label: Reel video URL
+    type: string
+    description: YouTube, Vimeo, or public HTTPS MP4/WebM URL.
+  - name: featured_reel_thumbnail
+    label: Upload reel thumbnail
+    type: image
+  - name: featured_reel_thumbnail_url
+    label: External reel thumbnail URL
+    type: string
+  - name: contact_email
+    label: Contact email
+    type: string
 - name: projects
   label: Portfolio projects
   type: file
@@ -41,6 +94,7 @@ content:
       - value: other
         label: Other projects
   - name: subtitle
+    label: Short subtitle
     type: string
   - name: description
     type: text
@@ -55,9 +109,9 @@ content:
     type: image
     list: true
   - name: video_url
-    label: Video URL
+    label: Project video URL (optional)
     type: string
-    description: YouTube, Vimeo, or public HTTPS MP4/WebM URL.
+    description: If added, the card will show a play/reel badge and the popup can display the video.
   - name: published
     label: Visible on website
     type: boolean

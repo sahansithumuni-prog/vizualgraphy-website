@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vizualgraphy — Creative Content Studio</title>
+  <style>
+    :root{
+      --bg:#09090b;--surface:#121215;--surface-2:#17171b;--text:#f4f4f5;--muted:#aaaaaf;--line:#2a2a31;--accent:#b8f34a;
+      --radius:24px;--shadow:0 18px 60px rgba(0,0,0,.28);--max:1220px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at top,#101311 0,#09090b 40%);color:var(--text);font:15px/1.6 Inter,Arial,Helvetica,sans-serif}
+    a{text-decoration:none;color:inherit}button,input,textarea,select{font:inherit;color:inherit}img,iframe,video{display:block;max-width:100%}
+    .wrap{width:min(var(--max),92vw);margin:auto}.muted{color:var(--muted)}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.76);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0}.brand{font-size:34px;font-weight:900;letter-spacing:-.06em}.brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:26px;align-items:center}.navlinks a{font-size:14px;color:#d5d5da}.navlinks a:hover{color:var(--accent)}
+    .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#10110a;padding:12px 18px;border-radius:999px;font-weight:700;border:none}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding:48px 0 24px;align-items:stretch}.panel{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06);border-radius:32px;box-shadow:var(--shadow)}
+    .hero-copy{padding:42px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d0d0d3;font-size:12px;letter-spacing:.18em;text-transform:uppercase}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+    h1{font-size:clamp(54px,7.5vw,108px);line-height:.92;letter-spacing:-.065em;margin:18px 0 18px}.hero-copy p{font-size:17px;max-width:580px;color:var(--muted)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.ghost{padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent}
+    .hero-visual{position:relative;overflow:hidden;min-height:520px;padding:18px;background:
+      radial-gradient(circle at 20% 15%,rgba(184,243,74,.18),transparent 28%),
+      radial-gradient(circle at 80% 80%,rgba(255,255,255,.06),transparent 30%),
+      linear-gradient(180deg,#0e0e11,#141419)}
+    .floating-card{position:absolute;background:#141419;border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+    .floating-card img{width:100%;height:100%;object-fit:cover}.fc1{inset:26px auto auto 24px;width:44%;height:36%}.fc2{inset:22% 8% auto auto;width:38%;height:26%}.fc3{inset:auto auto 24px 7%;width:40%;height:26%}.fc4{inset:auto 7% 20px auto;width:33%;height:34%}
+    .hero-badge{position:absolute;left:24px;bottom:24px;display:flex;gap:10px;align-items:center;background:rgba(9,9,11,.88);padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:16px}
+    .hero-badge b{display:block;font-size:14px}.hero-badge small{display:block;color:var(--muted)}
+    .section{padding:34px 0 22px}.section-header{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.section-header h2{font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.055em;margin:0}.section-header p{max-width:460px;color:var(--muted);margin:0}
+    .reel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.reel-player{position:relative;overflow:hidden;border-radius:28px;min-height:420px;background:#0d0d10;border:1px solid rgba(255,255,255,.06)}
+    .reel-player .placeholder, .reel-player iframe, .reel-player video{position:absolute;inset:0;width:100%;height:100%}.reel-player img{width:100%;height:100%;object-fit:cover}.play-overlay{position:absolute;inset:auto auto 22px 22px;display:inline-flex;align-items:center;gap:10px;background:rgba(9,9,11,.82);padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1)}
+    .reel-side{padding:28px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.stat{padding:16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}.stat strong{display:block;font-size:28px;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:13px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.filter{padding:10px 16px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.1);color:#d8d8dd;cursor:pointer}.filter.active{background:var(--accent);color:#10110a;border-color:var(--accent);font-weight:700}
+    .workgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project{position:relative;background:var(--surface);border-radius:28px;border:1px solid rgba(255,255,255,.07);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease;cursor:pointer}
+    .project:hover{transform:translateY(-6px);border-color:rgba(184,243,74,.42)}.project[hidden]{display:none}
+    .project-media{position:relative;aspect-ratio:4/3;background:linear-gradient(145deg,#15161b,#0e0f12);overflow:hidden}.project-media img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}.project:hover .project-media img{transform:scale(1.04)}
+    .project-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.82) 100%)}
+    .project-chip{position:absolute;left:16px;top:16px;background:rgba(9,9,11,.82);backdrop-filter:blur(10px);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);font-size:12px;color:#fff}.project-video{position:absolute;right:16px;top:16px;background:rgba(184,243,74,.92);color:#10110a;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800}
+    .project-titlewrap{position:absolute;left:18px;right:18px;bottom:18px}.project-titlewrap h3{margin:0 0 5px;font-size:28px;letter-spacing:-.04em}.project-titlewrap p{margin:0;color:#d8d8dc}
+    .project-body{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px 20px}.project-body .desc{color:var(--muted);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.arrow{min-width:46px;min-height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.12);font-size:22px;color:var(--accent)}
+    .editor-note{margin-top:14px;color:var(--muted);font-size:13px}.contact{padding:44px 0 60px}.contact-card{padding:30px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06)}
+    .contact-grid{display:grid;grid-template-columns:1fr .9fr;gap:18px}.contact-form{display:grid;gap:14px}.contact-form input,.contact-form textarea,.contact-form select{background:#0f1013;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 16px;width:100%}
+    .footer{padding:24px 0 34px;color:var(--muted);border-top:1px solid rgba(255,255,255,.06);margin-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    dialog{width:min(860px,92vw);background:#111217;color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:24px}.close{float:right;background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 14px;cursor:pointer;color:#fff}
+    dialog::backdrop{background:rgba(0,0,0,.72)}#projectTitle{margin:18px 0 10px;font-size:40px;letter-spacing:-.05em}#projectImage{width:100%;max-height:420px;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.08);margin:14px 0 16px}#projectDescription{color:var(--muted);margin:0 0 18px}
+    #projectVideo iframe,#projectVideo video{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000}#projectGallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}#projectGallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.08)}
+    @media (max-width: 980px){.hero,.reel-grid,.contact-grid{grid-template-columns:1fr}.hero-visual{min-height:380px}.workgrid{grid-template-columns:1fr}.section-header{flex-direction:column;align-items:start}}
+    @media (max-width: 760px){.nav{flex-wrap:wrap}.navlinks{order:3;width:100%;overflow:auto;white-space:nowrap}.brand{font-size:30px}.hero-copy{padding:28px}.hero-visual{min-height:320px}.floating-card{border-radius:16px}.fc1{inset:20px auto auto 20px;width:48%;height:34%}.fc2{inset:22% 20px auto auto;width:40%;height:25%}.fc3{inset:auto auto 18px 20px;width:44%;height:26%}.fc4{inset:auto 20px 18px auto;width:36%;height:30%}.project-titlewrap h3{font-size:22px}#projectGallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <script id="projectData" type="application/json">[{"title":"G.O.A.T OF SFT","category":"branding","subtitle":"Brand identity · Visual design","description":"A brand identity project for Kavinda Gamage SFT, presented in multiple logo treatments.","cover_url":"https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2FPortfolio%2FG.O.A.T+OF+SFT+-+Brand+Identity.png&w=3840","cover":"","gallery":[],"video_url":"","published":true},{"title":"Ceylon CargoLine","category":"branding","subtitle":"Brand identity · Logistics","description":"A visual identity project for a Sri Lankan cargo service.","cover_url":"https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2FPortfolio%2FCeylon+CargoLine+-+Brand+Identity.png&w=3840","cover":"","gallery":[],"video_url":"","published":true},{"title":"PickMe Redesign","category":"ui","subtitle":"UI/UX · Mobile concept","description":"An independent mobile interface redesign concept exploring usability improvements for PickMe.","cover_url":"https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2Fuiux%2FPickMe+App+Redesign.jpg&w=3840","cover":"","gallery":[],"video_url":"","published":true},{"title":"RedJourney","category":"ui","subtitle":"UI/UX · E-ticketing concept","description":"A mobile e-ticketing interface concept for public transport in Sri Lanka.","cover_url":"https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2Fuiux%2FRedJourney+-+A+Trusted+E-Ticketing+Service+of+the+SriLanka.jpg&w=3840","cover":"","gallery":[],"video_url":"","published":true}]</script>
+  <script id="siteData" type="application/json">{"brand_name":"vizualgraphy.","hero_kicker":"INDEPENDENT CREATIVE CONTENT STUDIO","hero_title":"Make your brand impossible to ignore.","hero_description":"Vizualgraphy creates eye-catching visuals, strategic social content, video productions and branded digital experiences for ambitious businesses.","hero_primary_cta_label":"Start a project","hero_primary_cta_link":"#contact","hero_secondary_cta_label":"View work","hero_secondary_cta_link":"#work","featured_reel_eyebrow":"FEATURED REEL","featured_reel_title":"Show what Vizualgraphy can do in 30–60 seconds.","featured_reel_description":"Add your best reel, showreel or campaign highlights here. This section is perfect for Instagram reels, commercial edits, motion graphics or a studio showreel.","featured_reel_video_url":"","featured_reel_thumbnail":"","featured_reel_thumbnail_url":"","contact_email":"vizualgraphy@gmail.com"}</script>
+  <div class="topbar">
+    <div class="wrap nav">
+      <a href="#home" class="brand" id="brandText">vizualgraphy<span>.</span></a>
+      <div class="navlinks">
+        <a href="#reel">Reel</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="cta" id="navCta">Start a project ↗</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" id="home">
+      <div class="panel hero-copy">
+        <div class="eyebrow"><span class="dot"></span><span id="heroKicker">INDEPENDENT CREATIVE CONTENT STUDIO</span></div>
+        <h1 id="heroTitle">Make your brand impossible to ignore.</h1>
+        <p id="heroDescription">Vizualgraphy creates eye-catching visuals, strategic social content, video productions and branded digital experiences for ambitious businesses.</p>
+        <div class="hero-actions">
+          <a class="cta" id="heroPrimary" href="#contact">Start a project ↗</a>
+          <a class="ghost" id="heroSecondary" href="#work">View work</a>
+        </div>
+      </div>
+      <div class="panel hero-visual" aria-hidden="true">
+        <div class="floating-card fc1"><img id="heroImg1" alt="featured project 1"></div>
+        <div class="floating-card fc2"><img id="heroImg2" alt="featured project 2"></div>
+        <div class="floating-card fc3"><img id="heroImg3" alt="featured project 3"></div>
+        <div class="floating-card fc4"><img id="heroImg4" alt="featured project 4"></div>
+        <div class="hero-badge"><div><b>Content • Design • Video</b><small>Built to attract better clients.</small></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="reel">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow"><span class="dot"></span><span id="reelEyebrow">FEATURED REEL</span></div>
+          <h2 id="reelTitle">Show what Vizualgraphy can do in 30–60 seconds.</h2>
+        </div>
+        <p id="reelDescription">Add your best reel, showreel or campaign highlights here. This section is perfect for Instagram reels, commercial edits, motion graphics or a studio showreel.</p>
+      </div>
+      <div class="reel-grid">
+        <div class="reel-player panel" id="reelPlayer"></div>
+        <div class="panel reel-side">
+          <p class="muted">This featured reel section is editable from the CMS. You can change the title, description, thumbnail and video link without editing code.</p>
+          <div class="stats">
+            <div class="stat"><strong id="countProjects">0</strong><span>Published projects</span></div>
+            <div class="stat"><strong>CMS</strong><span>Edit uploaded content anytime</span></div>
+            <div class="stat"><strong>Reels</strong><span>Dedicated space for video creations</span></div>
+            <div class="stat"><strong>Auto</strong><span>Changes redeploy automatically</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow"><span class="dot"></span><span>SELECTED WORK</span></div>
+          <h2>Project gallery that feels more visual.</h2>
+        </div>
+        <p>Project cards now prioritize the image itself. Each card can also show a reel/video badge when a video link is available.</p>
+      </div>
+      <div class="filters" id="projectFilters"></div>
+      <div class="workgrid" id="projectGrid"></div>
+      <p id="emptyProjects" class="editor-note" hidden>No published projects in this category yet.</p>
+      <p class="editor-note">Existing uploaded project content remains editable through Pages CMS under <strong>Portfolio projects</strong>.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-card panel">
+        <div class="contact-grid">
+          <div>
+            <div class="eyebrow"><span class="dot"></span><span>START A PROJECT</span></div>
+            <h2 style="margin:12px 0 12px">Ready to create content that stands out?</h2>
+            <p class="muted">Use this contact form to prepare an email inquiry. You can later replace this with Formspree, Resend or another backend if needed.</p>
+          </div>
+          <form class="contact-form" id="brief">
+            <input name="name" required placeholder="Your name" />
+            <input name="email" required type="email" placeholder="Your email" />
+            <select name="service">
+              <option>Video production</option><option>Post designs</option><option>Brand identity</option><option>Motion graphics</option><option>Product content</option><option>Other</option>
+            </select>
+            <textarea name="details" rows="5" placeholder="Tell us about your project, timeline and budget"></textarea>
+            <button class="cta" type="submit">Prepare email inquiry ↗</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Vizualgraphy · Creative Content Studio</span>
+      <a href="#home">Back to top ↑</a>
+    </footer>
+  </main>
+
+  <dialog id="projectDialog">
+    <button class="close" aria-label="Close">Close</button>
+    <h2 id="projectTitle"></h2>
+    <img id="projectImage" alt="Project cover" />
+    <p id="projectDescription"></p>
+    <div id="projectVideo"></div>
+    <div id="projectGallery"></div>
+  </dialog>
+
+  <script>
+    const categories={branding:'Brand identity',ui:'UI/UX',posts:'Post designs',video:'Video creations',motion:'Motion graphics',product:'Product content',other:'Other projects'};
+    const allProjects=JSON.parse(document.getElementById('projectData').textContent||'[]').filter(p=>p && p.published!==false);
+    const site=JSON.parse(document.getElementById('siteData').textContent||'{}');
+    const safeUrl=(value)=>{if(typeof value!=='string'||!value.trim())return '';try{const v=value.trim();const normalized=v.startsWith('/media/')?'.'+v:v;const u=new URL(normalized,document.baseURI);if(u.protocol==='https:'||((u.protocol==='http:'||u.protocol==='file:')&&u.origin===location.origin&&/\/media\/uploads\//.test(u.pathname)))return u.href;return '';}catch{return ''}};
+    const hasVideo=(raw)=>!!safeUrl(raw);
+    const getCover=(p)=>safeUrl(p.cover)||safeUrl(p.cover_url);
+    const text=(id,value)=>{if(value)document.getElementById(id).textContent=value};
+    const href=(id,value)=>{if(value)document.getElementById(id).setAttribute('href',value)};
+
+    text('brandText',site.brand_name||'vizualgraphy.');
+    text('heroKicker',site.hero_kicker); text('heroTitle',site.hero_title); text('heroDescription',site.hero_description);
+    text('heroPrimary',site.hero_primary_cta_label||'Start a project ↗'); text('heroSecondary',site.hero_secondary_cta_label||'View work');
+    href('heroPrimary',site.hero_primary_cta_link||'#contact'); href('heroSecondary',site.hero_secondary_cta_link||'#work');
+    text('reelEyebrow',site.featured_reel_eyebrow); text('reelTitle',site.featured_reel_title); text('reelDescription',site.featured_reel_description);
+    document.getElementById('countProjects').textContent=String(allProjects.length);
+
+    const heroImgs=[...document.querySelectorAll('#heroImg1,#heroImg2,#heroImg3,#heroImg4')];
+    allProjects.slice(0,4).forEach((p,i)=>{const img=heroImgs[i],url=getCover(p); if(img&&url){img.src=url; img.alt=p.title;}});
+
+    const reelPlayer=document.getElementById('reelPlayer');
+    function embedMedia(container, raw, thumbnail){
+      const url=safeUrl(raw); if(!url){
+        const holder=document.createElement('div'); holder.className='placeholder';
+        const thumb=safeUrl(thumbnail)||'';
+        holder.innerHTML=thumb?`<img src="${thumb}" alt="Featured reel thumbnail" style="width:100%;height:100%;object-fit:cover">`:`<div style="position:absolute;inset:0;display:grid;place-items:center;color:#d7d7da;background:linear-gradient(135deg,#121418,#1a1d21)"><div style="text-align:center;padding:20px"><div style="font-size:62px;margin-bottom:12px">▶</div><div>Add your reel video link in CMS</div></div></div>`;
+        container.append(holder);
+        const over=document.createElement('div'); over.className='play-overlay'; over.textContent='Add reel video ↗'; container.append(over); return;
+      }
+      const u=new URL(url),host=u.hostname.toLowerCase(); let iframeSrc='';
+      if(['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(host)){
+        let id=host==='youtu.be'?u.pathname.split('/')[1]:u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1]; if(id&&/^[\w-]{11}$/.test(id)) iframeSrc='https://www.youtube-nocookie.com/embed/'+id;
+      } else if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(host)){
+        const id=u.pathname.match(/^\/(?:video\/)?(\d+)\/?$/)?.[1]; if(id) iframeSrc='https://player.vimeo.com/video/'+id;
+      }
+      if(iframeSrc){const iframe=document.createElement('iframe');iframe.src=iframeSrc;iframe.allow='fullscreen; encrypted-media; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';container.append(iframe);} 
+      else if(/\.(mp4|webm)(?:$)/i.test(u.pathname)){const video=document.createElement('video');video.src=url;video.controls=true;video.playsInline=true;video.poster=safeUrl(thumbnail)||'';container.append(video);} 
+      else {const holder=document.createElement('div'); holder.className='placeholder'; holder.innerHTML=`<img src="${safeUrl(thumbnail)||''}" alt="Featured reel thumbnail" style="width:100%;height:100%;object-fit:cover">`; container.append(holder); const link=document.createElement('a');link.className='play-overlay';link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Watch featured reel ↗';container.append(link);}    }
+    embedMedia(reelPlayer, site.featured_reel_video_url, site.featured_reel_thumbnail || site.featured_reel_thumbnail_url);
+
+    const filterWrap=document.getElementById('projectFilters'), grid=document.getElementById('projectGrid'), empty=document.getElementById('emptyProjects');
+    let selected='all';
+    const uniqueCategories=[...new Set(allProjects.map(p=>categories[p.category]?p.category:'other'))];
+    [['all','All work'],...uniqueCategories.map(k=>[k,categories[k]])].forEach(([key,label])=>{const btn=document.createElement('button'); btn.className='filter'; btn.type='button'; btn.dataset.filter=key; btn.textContent=label; if(key==='all')btn.classList.add('active'); btn.onclick=()=>setFilter(key); filterWrap.append(btn);});
+
+    function renderProjects(){grid.innerHTML=''; const list=allProjects.filter(p=>selected==='all'||(categories[p.category]?p.category:'other')===selected); empty.hidden=list.length>0;
+      list.forEach((p,i)=>{const card=document.createElement('button');card.type='button';card.className='project';const cover=getCover(p);card.innerHTML=`<div class="project-media">${cover?`<img src="${cover}" alt="${p.title}">`:''}<div class="project-overlay"></div><div class="project-chip">${categories[p.category]||categories.other}</div>${hasVideo(p.video_url)?'<div class="project-video">REEL / VIDEO</div>':''}<div class="project-titlewrap"><h3>${p.title}</h3><p>${p.subtitle||''}</p></div></div><div class="project-body"><div class="desc">${p.description||''}</div><div class="arrow">↗</div></div>`;
+        card.onclick=()=>openProject(p);grid.append(card);});
+    }
+    function setFilter(key){selected=key; document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===key)); renderProjects();}
+    renderProjects();
+
+    const dialog=document.getElementById('projectDialog');
+    function addProjectVideo(container,raw){const url=safeUrl(raw); if(!url)return; const u=new URL(url),host=u.hostname.toLowerCase(); let src='';
+      if(['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(host)){let id=host==='youtu.be'?u.pathname.split('/')[1]:u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1]; if(id&&/^[\w-]{11}$/.test(id))src='https://www.youtube-nocookie.com/embed/'+id;} else if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(host)){const id=u.pathname.match(/^\/(?:video\/)?(\d+)\/?$/)?.[1]; if(id)src='https://player.vimeo.com/video/'+id;}
+      if(src){const iframe=document.createElement('iframe');iframe.src=src;iframe.allow='fullscreen; encrypted-media; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';container.append(iframe);} else if(/\.(mp4|webm)(?:$)/i.test(u.pathname)){const video=document.createElement('video');video.controls=true;video.playsInline=true;video.src=url;container.append(video);} }
+    function openProject(p){document.getElementById('projectTitle').textContent=p.title||''; document.getElementById('projectDescription').textContent=p.description||'';
+      const img=document.getElementById('projectImage'); const url=getCover(p); if(url){img.src=url; img.hidden=false;} else {img.hidden=true; img.removeAttribute('src');}
+      const pv=document.getElementById('projectVideo'); pv.replaceChildren(); addProjectVideo(pv,p.video_url);
+      const gallery=document.getElementById('projectGallery'); gallery.replaceChildren(); (Array.isArray(p.gallery)?p.gallery:[]).forEach(item=>{const g=safeUrl(item); if(g){const im=document.createElement('img'); im.src=g; im.alt=p.title+' gallery image'; gallery.append(im);}});
+      dialog.showModal();
+    }
+    dialog.querySelector('.close').onclick=()=>dialog.close(); dialog.addEventListener('click',e=>{ if(e.target===dialog) dialog.close(); });
+
+    document.getElementById('brief').addEventListener('submit',e=>{e.preventDefault(); const f=new FormData(e.target); const body=['Name: '+f.get('name'),'Email: '+f.get('email'),'Service: '+f.get('service'),'','Project details: '+f.get('details')].join('\n'); const to=site.contact_email||'vizualgraphy@gmail.com'; location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent('Vizualgraphy project inquiry')+'&body='+encodeURIComponent(body);});
+  </script>
+</body>
+</html>
