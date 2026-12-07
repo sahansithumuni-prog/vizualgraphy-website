@@ -1,0 +1,64 @@
+media:
+  input: media/uploads
+  output: /media/uploads
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - avif
+  - gif
+  rename: safe
+  maxsize: 8MB
+content:
+- name: projects
+  label: Portfolio projects
+  type: file
+  path: content/projects.json
+  list: true
+  fields:
+  - name: title
+    label: Project title
+    type: string
+    required: true
+  - name: category
+    type: select
+    required: true
+    options:
+      values:
+      - value: branding
+        label: Brand identity
+      - value: ui
+        label: UI/UX
+      - value: posts
+        label: Post designs
+      - value: video
+        label: Video creations
+      - value: motion
+        label: Motion graphics
+      - value: product
+        label: Product content
+      - value: other
+        label: Other projects
+  - name: subtitle
+    type: string
+  - name: description
+    type: text
+  - name: cover
+    label: Upload cover image
+    type: image
+  - name: cover_url
+    label: External cover URL (optional)
+    type: string
+  - name: gallery
+    label: Gallery images
+    type: image
+    list: true
+  - name: video_url
+    label: Video URL
+    type: string
+    description: YouTube, Vimeo, or public HTTPS MP4/WebM URL.
+  - name: published
+    label: Visible on website
+    type: boolean
+    default: false

@@ -1,0 +1,46 @@
+[
+  {
+    "title": "G.O.A.T OF SFT",
+    "category": "branding",
+    "subtitle": "Brand identity · Visual design",
+    "description": "A brand identity project for Kavinda Gamage SFT, presented in multiple logo treatments.",
+    "cover_url": "https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2FPortfolio%2FG.O.A.T+OF+SFT+-+Brand+Identity.png&w=3840",
+    "cover": "",
+    "gallery": [],
+    "video_url": "",
+    "published": true
+  },
+  {
+    "title": "Ceylon CargoLine",
+    "category": "branding",
+    "subtitle": "Brand identity · Logistics",
+    "description": "A visual identity project for a Sri Lankan cargo service.",
+    "cover_url": "https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2FPortfolio%2FCeylon+CargoLine+-+Brand+Identity.png&w=3840",
+    "cover": "",
+    "gallery": [],
+    "video_url": "",
+    "published": true
+  },
+  {
+    "title": "PickMe Redesign",
+    "category": "ui",
+    "subtitle": "UI/UX · Mobile concept",
+    "description": "An independent mobile interface redesign concept exploring usability improvements for PickMe.",
+    "cover_url": "https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2Fuiux%2FPickMe+App+Redesign.jpg&w=3840",
+    "cover": "",
+    "gallery": [],
+    "video_url": "",
+    "published": true
+  },
+  {
+    "title": "RedJourney",
+    "category": "ui",
+    "subtitle": "UI/UX · E-ticketing concept",
+    "description": "A mobile e-ticketing interface concept for public transport in Sri Lanka.",
+    "cover_url": "https://sahansithumina-github-io.vercel.app/_next/image?q=75&url=%2Fimages%2Fuiux%2FRedJourney+-+A+Trusted+E-Ticketing+Service+of+the+SriLanka.jpg&w=3840",
+    "cover": "",
+    "gallery": [],
+    "video_url": "",
+    "published": true
+  }
+]
